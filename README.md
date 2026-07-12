@@ -96,6 +96,18 @@ Authorized redirect URIs:
 
 Use the resulting client ID/secret for `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET` (or enter them in the custom Google setup step for a specific account).
 
+## Owner accounts and Ghost admin access
+
+Trivet does not have a separate application admin role or an admin-user
+allowlist. A publisher becomes an owner by choosing **Sign up** on the Trivet
+homepage and completing Google authentication. The OAuth callback creates (or
+updates) an `Account` using the verified Google email address, and all signed-in
+accounts have the same access to their own onboarding, dashboard, and settings.
+
+The Ghost Admin API key requested during onboarding is different: it gives a
+Trivet account access to that publisher's Ghost site. It does not make the
+person a Trivet application administrator.
+
 ## License
 
 MIT
